@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whizard | WhatsApp Solution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <nav>
+          <div class="logo">
+            <a href="#"
+              ><img src="./Screenshot 2025-08-11 155038.png" alt="Whizard Logo"
+            /></a>
+          </div>
+          <div class="divider"></div>
+          <div class="nav-item">
+            <span>🏠</span><span class="nav-label">Dashboard</span>
+          </div>
+          <div class="nav-item">
+            <span>💬</span><span class="nav-label">Chats</span>
+          </div>
+          <div class="nav-item">
+            <span>📋</span><span class="nav-label">Contact list</span>
+          </div>
+          <div class="nav-item active">
+            <span>🗂</span><span class="nav-label">Template</span>
+          </div>
+          <div class="nav-item">
+            <span>👥</span><span class="nav-label">Manage users</span>
+          </div>
+          <div class="nav-item">
+            <span>📊</span><span class="nav-label">Reports</span>
+          </div>
+        </nav>
+        <div class="divider"></div>
+        <div class="profile-avatar">
+          <img
+            src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Profile Avatar"
+          />
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="add-template">
+          <h2 class="add-template-title">Add Template</h2>
+          <div class="divider"></div>
+
+          <form>
+            <label for="template-name">Template Name</label>
+            <input
+              class="input-field"
+              id="template-name"
+              type="text"
+              placeholder="Give new template a name"
+            />
+
+            <label>Category</label>
+            <input class="input-field" id="category"  value="Choose category">
+            </input>
+            
+
+            <label>Language</label>
+            <input class="input-field" placeholder="Select language(s)" />
+            <div class="language-tag">
+              <span>English X</span> <span>Spanish X</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="setup-template">
+          <div class="template-Header">
+            <h2 class="setup-template-title">Setup Template</h2>
+            <button class="submit-btn" disabled>Submit</button>
+          </div>
+          <div class="divider"></div>
+
+          <form>
+            <div class="header-section">
+              <div>
+                <label class="setup-label"
+                  >Header <span>(Optional)</span>
+                </label>
+                <p class="hint">
+                  Add a title or choose which type of media you’ll use for this
+                  header.
+                </p>
+              </div>
+              <input class="setup-template-select" id="headerWebsiteType" value="None">
+              </input>
+            </div>
+            <div class="header-section-pop"></div>
+
+            <label class="setup-label">Body</label>
+            <p class="hint">
+              Enter the text for your message in the language that you’ve
+              selected.
+            </p>
+            <textarea
+              class="input-field-area"
+              maxlength="1024"
+              placeholder="Enter text in english"
+              aria-placeholder="0/1200"
+              rows="5"
+            ></textarea>
+
+            <label class="setup-label">Footer</label>
+            <p class="hint">
+              Add a short line of text to bottom of your message template, if
+              you add the marketing opt-out button, the associated footer will
+              be shown here by default.
+            </p>
+            <textarea
+              class="input-field-area"
+              maxlength="64"
+              placeholder="Enter text in english"
+            ></textarea>
+
+            <div class="buttons-section" id="buttonsSection">
+              <label class="setup-label">Buttons <span>(Optional)</span></label>
+              <p class="hint">
+                Create buttons that let customers respond to your message or
+                take action.
+              </p>
+              <button type="button" class="add-button" id="addButton">
+                + Add a button
+              </button>
+              <p class="hint">
+               ⓘ If you will add more than 1 button, they will appear in a list
+              </p>
+              
+  <!-- Dropdown popup -->
+   
+  <div class="dropdown-popup" id="dropdownPopup">
+    <h4 class="dropdown-item">Call to action</h4>
+    <button type="button" class="dropdown-item" id="addWebsiteBtn">Visit Website</button>
+    <button type="button" class="dropdown-item" id="addPhoneBtn">Phone Number</button>
+    <h4 class="dropdown-item" id="quickReply">Quick reply</h4>
+    <button type="button" class="dropdown-item" id="addReplyBtn">Quick reply button</button>
+  </div>
+  <div id="buttonFields"></div>
+  <div id="buttonList"></div>
+   
+  <div class="dropdown-popup" id="dropdownPopup-category">
+    <button type="button" class="dropdown-item" >Utility</button>
+    <button type="button" class="dropdown-item" >Marketing</button>
+    <button type="button" class="dropdown-item" >Authentication</button>
+  </div>
+          
+   <div class="dropdown-popup" id="dropdownPopup-mediaType">
+    <button type="button" class="dropdown-item" >None</button>
+    <button type="button" class="dropdown-item" >Text</button>
+    <button type="button" class="dropdown-item" >Image</button>
+  </div>
+
+          </form>
+        </section>
+      </main>
+      <section class="template-preview">
+        <h2 class="add-template-preview">Template Preview</h2>
+        <div class="divider"></div>
+        <div class="preview-container">
+          ❐ ⋅ 04:32 pm
+          <div class="preview-image-container"></div>
+        </div>
+      </section>
+    </div>
+    
+  
+    <script src="script.js"></script>
+  </body>
+</html>
